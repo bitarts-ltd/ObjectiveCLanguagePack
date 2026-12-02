@@ -60,7 +60,7 @@ BitArts publishes the pack in its catalog with Aember's
 `Scripts/upload-language-pack.sh`, from this repository's build:
 
 ```bash
-~/dev/Aember/Scripts/upload-language-pack.sh --staging --file build/objective-c.aemberpack
+~/dev/Aember/Aember/Scripts/upload-language-pack.sh --staging --file build/objective-c.aemberpack
 ```
 
 It signs the pack again with the hardened runtime, notarizes it,
@@ -69,7 +69,7 @@ signs its checksum, uploads it and registers it (unpublished until
 staging, production gets the same zip, since both share the bucket:
 
 ```bash
-~/dev/Aember/Scripts/upload-language-pack.sh --no-upload --zip objective-c.aemberpack.zip
+~/dev/Aember/Aember/Scripts/upload-language-pack.sh --no-upload --zip objective-c.aemberpack.zip
 ```
  Raise the version in
 `Info.plist` and `Sources/ObjectiveCPack.swift` for each release.
