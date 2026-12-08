@@ -54,6 +54,27 @@ swift test
 `build/objective-c.aemberpack` is the pack. Without BitArts' signing
 identity, leave out `--sign`: Aember then asks before running it.
 
+## Building in C
+
+`C/` is the same pack written in C against AemberLanguageKit's C pack
+ABI (`C/include/aember_pack.h` there), which aember-server runs on
+macOS and Linux hosts. It builds with the SDK's `C/pack.mk`, from
+AemberLanguageKit beside this repository:
+
+```bash
+make -C C
+```
+
+```bash
+make -C C pack
+```
+
+`make -C C pack` builds for macOS and, with zig, for Linux on x86_64
+and arm64, into `C/build/objective-c.aemberpack`; `pack-macos` makes
+one with the macOS library alone, without zig. `make -C C data`
+writes `C/pack_data.h` again after the query changes. Keep the C
+pack's language and code graph the same as `Sources/`'s.
+
 ## Publishing
 
 BitArts publishes the pack in its catalog with Aember's
@@ -71,8 +92,9 @@ staging, production gets the same zip, since both share the bucket:
 ```bash
 ~/dev/Aember/Aember/Scripts/upload-language-pack.sh --no-upload --zip objective-c.aemberpack.zip
 ```
- Raise the version in
-`Info.plist` and `Sources/ObjectiveCPack.swift` for each release.
+
+Raise the version in `Info.plist`, `Sources/ObjectiveCPack.swift`
+and `C/Makefile` for each release.
 
 ## Updating the grammar
 
@@ -84,7 +106,8 @@ names the commit). With a newer checkout:
 ```
 
 That replaces `Queries/highlights.scm` only when it is missing, so
-compare it with the checkout's `queries/highlights.scm` by hand, then:
+compare it with the checkout's `queries/highlights.scm` by hand, then
+embed it (and run `make -C C data` for the C pack):
 
 ```bash
 ../AemberLanguageKit/Scripts/embed-queries.py Queries Sources/PackQueries.swift

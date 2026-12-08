@@ -2,3 +2,4 @@
 /.build
 /AemberLanguageKit.xcframework
 .swiftpm/
+/C/build
