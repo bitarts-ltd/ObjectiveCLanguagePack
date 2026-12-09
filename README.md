@@ -26,10 +26,14 @@ It is written with [AemberLanguageKit](https://github.com/bitarts-ltd/AemberLang
 whose README is the specification for language packs, and started
 from its template.
 
-## Building
+## Building for Aember 1.0
 
-You need AemberLanguageKit beside this repository (or its
-`AemberLanguageKit.xcframework` copied here) and Xcode 16 or later.
+`Sources/` is the pack written in Swift, for Aember 1.0. Aember 1.1
+and later load only packs written in C (`C/`, below). It builds
+against the `AemberLanguageKit.xcframework` copied here (AemberLanguageKit
+0.2.0, the last release with the Swift SDK) with Xcode 16 or later.
+The scripts below, and `embed-queries.py`, are in AemberLanguageKit's
+`v0.2.0` tag, not in its current master.
 
 ```bash
 ../AemberLanguageKit/Scripts/build-xcframework.sh
@@ -56,7 +60,7 @@ identity, leave out `--sign`: Aember then asks before running it.
 
 ## Building in C
 
-`C/` is the same pack written in C against AemberLanguageKit's C pack
+`C/` is the pack for Aember 1.1 and later, written in C against AemberLanguageKit's C pack
 ABI (`C/include/aember_pack.h` there), which aember-server runs on
 macOS and Linux hosts. It builds with the SDK's `C/pack.mk`, from
 AemberLanguageKit beside this repository:
@@ -78,10 +82,10 @@ pack's language and code graph the same as `Sources/`'s.
 ## Publishing
 
 BitArts publishes the pack in its catalog with Aember's
-`Scripts/upload-language-pack.sh`, from this repository's build:
+`Scripts/upload-language-pack.sh`, from this repository's build in C (`make -C C pack`):
 
 ```bash
-~/dev/Aember/Aember/Scripts/upload-language-pack.sh --staging --file build/objective-c.aemberpack
+~/dev/Aember/Aember/Scripts/upload-language-pack.sh --staging --file C/build/objective-c.aemberpack
 ```
 
 It signs the pack again with the hardened runtime, notarizes it,
@@ -93,8 +97,9 @@ staging, production gets the same zip, since both share the bucket:
 ~/dev/Aember/Aember/Scripts/upload-language-pack.sh --no-upload --zip objective-c.aemberpack.zip
 ```
 
-Raise the version in `Info.plist`, `Sources/ObjectiveCPack.swift`
-and `C/Makefile` for each release.
+Raise the version in `C/Makefile` and `C/objc_pack.c` for each
+release. The pack in C started at 2.0.0, after the Swift pack's
+1.0.0: the catalog keeps one version number per pack.
 
 ## Updating the grammar
 
