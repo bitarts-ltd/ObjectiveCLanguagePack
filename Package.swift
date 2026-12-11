@@ -4,9 +4,9 @@
     @brief The Objective-C language pack, for its tests.
     @details
     `swift test` runs the pack's tests against AemberLanguageKit.xcframework,
-    which this folder needs a copy of (download it from AemberLanguageKit's
-    releases, or build it with that repository's
-    Scripts/build-xcframework.sh). The .aemberpack itself is built by
+    which this folder needs a copy of (build it with AemberLanguageKit's
+    Scripts/build-xcframework.sh at its v0.2.0 tag; see the README). The
+    .aemberpack itself is built by
     AemberLanguageKit's Scripts/build-pack.sh, which compiles the same
     sources with the pack's entry point.
 
