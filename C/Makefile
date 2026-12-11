@@ -5,7 +5,7 @@
 
 SDK ?= ../../AemberLanguageKit/C
 NAME = objective-c
-VERSION = 2.1.0
+VERSION = 2.2.0
 DISPLAY_NAME = Objective-C
 SUMMARY = Objective-C files, with clangd from the C Family pack
 LANGUAGES = objc
